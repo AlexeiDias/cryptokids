@@ -330,3 +330,9 @@ export const listenToNotifications = (
     callback(data);
   });
 };
+
+// ✅ Add this at the bottom or with your other exports
+export const deleteNotification = async (familyId: string, id: string) => {
+  const ref = doc(db, "families", familyId, "notifications", id);
+  await deleteDoc(ref);
+};
